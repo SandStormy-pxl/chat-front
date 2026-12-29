@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef } from 'preact/hooks';
 import { useChat } from '../lib/useChat.js';
 import { Message, Pending } from './Message.jsx';
 import { Composer } from './Composer.jsx';
+import { NotifyButton } from './NotifyButton.jsx';
+import { disablePush } from '../lib/push.js';
 
 export function Chat({ session, onLogout }) {
   const chat = useChat(session, onLogout);
@@ -38,6 +40,12 @@ export function Chat({ session, onLogout }) {
     return chat.send(body, file);
   }
 
+  // quem sai nao deve continuar recebendo aviso neste aparelho
+  async function logout() {
+    await disablePush(session.token).catch(() => {});
+    onLogout();
+  }
+
   const status = !chat.online ? 'sem internet' : chat.live ? 'tempo real' : 'conectando…';
 
   return (
@@ -47,7 +55,10 @@ export function Chat({ session, onLogout }) {
           <strong>{session.peer.name}</strong>
           <small>{status}</small>
         </div>
-        <button class="ghost" onClick={onLogout}>Sair</button>
+        <div>
+          <NotifyButton token={session.token} />
+          <button class="ghost" onClick={logout}>Sair</button>
+        </div>
       </header>
 
       <main ref={box} onScroll={onScroll} onLoadCapture={toBottom} onLoadedMetadataCapture={toBottom}>

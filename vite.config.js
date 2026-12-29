@@ -22,7 +22,10 @@ export default defineConfig({
         ],
       },
       // So o shell entra no cache. API e midia sempre da rede (online-first).
-      workbox: { globPatterns: ['**/*.{js,css,html,png}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png}'],
+        importScripts: ['push-sw.js'],
+      },
     }),
   ],
   server: { port: 5173, host: true },
