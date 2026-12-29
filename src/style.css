@@ -1,12 +1,12 @@
 :root {
     color-scheme: dark;
     font-family: system-ui, sans-serif;
-    --bg: #120b1a;
+    --bg: #0c1a0b;
     --panel: #1f2c34;
-    --mine: #643096;
+    --mine: #1e4315;
     --text: #e9edef;
     --muted: #9aaab3;
-    --accent: #b470ff;
+    --accent: #298c3d;
     --error: #ff8a8a;
     background: var(--bg);
     color: var(--text);
